@@ -11,20 +11,20 @@
 #let my_education = school("University of Alberta",
   "BSc Computing Science - Specialization",
   "Sep 2023",
-  "Expected Dec 2027"
+  "Present"
 )
 
 #let my_experience = [
   #experience("Software Development Intern",
     "ISS Mine Safety",
-    "Python, C++, ROS 2, Docker",
+    "Python, C++, Linux, Docker",
     "May 2026",
     "Present",
     "Edmonton, AB",
     [
       - Designed a sensor data ingestion pipeline processing raw hex-encoded XBee radio payloads, with automatic boot-time computation and GPS fallback for clock synchronization.
-      - Engineered a Raspberry Pi network bridge configured as a virtual USB drive, enabling remote file uploads to an air-gapped, non-internet-connected laser engraver via a custom web interface.
-      - Developed a custom SVG processing pipeline to optimize engraver toolpaths, utilizing rasterization for multi-outline generation and path-filtering algorithms to eliminate redundant line segments and jagged edges.
+      - Engineered a Raspberry Pi network bridge configured as a virtual USB drive, enabling remote file uploads to an air-gapped laser engraver via a custom web interface.
+      - Developed a custom SVG processing pipeline to optimize engraver toolpaths, using rasterization for multi-outline generation and path filtering to remove redundant segments and jagged edges.
     ]
   )
   #experience("Software Co-Lead (Formerly Member)",
@@ -35,19 +35,19 @@
     "Edmonton, AB",
     [
       - Managing a team of 20+ students working on various projects in topics like computer vision, visual servoing, PID control, and embedded software.
-      - Led on-site debugging and root-cause analysis of critical sensor malfunction during the 2026 RoboSub competition, as well as efforts to correct it
-      - Designing optical flow pipeline for correcting incorrect sensor data
-      - Leading development on a Hardware-in-the-Loop (HIL) simulation framework to validate autonomous behaviors and control systems prior to physical underwater deployment.
+      - Led on-site root-cause analysis of a critical sensor failure at the 2026 RoboSub competition.
+      - Designing an optical flow pipeline to correct bad sensor data.
+      - Leading development on a hardware-in-the-loop (HIL) simulation framework to validate autonomous behavior and control systems before underwater deployment.
     ]
   )
-  #experience("Robotics Research Intern",
+  #experience("Robotics Intern",
     "Servier Virtual Cardiac Center | University of Alberta",
     "Java, C++, Python",
     "Jan 2026",
     "May 2026",
     "Edmonton, AB",
     [
-      - Developed automated echocardiography routines for a KUKA LBR collaborative robot, configuring force parameters and ESM states to guarantee safe human-robot interaction.
+      - Brought up a KUKA LBR Med 7 collaborative arm and wrote the control code for a basic cardiac imaging acquisition routine, configuring force parameters and ESM safety states for safe human-robot interaction.
     ]
   )
   #experience("Teaching Assistant",
@@ -63,12 +63,15 @@
 ]
 
 #let my_projects = [
-  #project("Two-Wheeled Differential Drive Robot",
+  #project([
+    Two-Wheeled Balancing Robot | #link("https://jwillb.net/projects/robot")[#underline("Website")]
+    ],
     "Python, C++, Linux, Zenoh",
     "Sep 2025",
     "Present",
     [
-      - Developing a differential drive robot using the Zenoh communication protocol on a Raspberry Pi 0 2W with 512 MiB of RAM, whose memory constraints prevents ROS 2 from being used.
+      - Rebuilt an ESP-32/FreeRTOS PID balancing robot on a Raspberry Pi Zero 2W using Zenoh, since 512 MiB of RAM isn't enough to run ROS 2 and the control loop.
+      - Diagnosed the first build's failures as motor torque, supply current and a 1.2 A motor driver limit, then redesigned the chassis and power path.
     ]
   )
   #project([
@@ -78,16 +81,17 @@
     "Mar 2025",
     "Aug 2025",
     [
-      - Developed a visual servo based control system for autonomous robotics, which uses computer vision to align to objects.
-      - Achieved 99% accuracy during real-world trials
+      - Developed a visual servo based control system that aligns the robot to a target using the error between the current and target image points, as a ROS 2 action server with feedback and cancellation.
+      - Shipped on the robot for RoboSub 2025 with Y/Z alignment only, after control board faults made movement unreliable.
     ]
   )
 ]
 
 #let my_skills = skills([
   *Languages*: Python, C, C++, Java \
-  *Tools*: Linux, Windows, Git, GitHub Actions, Docker \
-  *Libraries*: ROS 2, NumPy, SQLite
+  *Embedded*: ESP-IDF, FreeRTOS, I2C, PWM, PID control \
+  *Tools*: Linux, Git, GitHub Actions, Docker \
+  *Libraries*: ROS 2, Zenoh, NumPy, SQLite
 ])
 
 #resume(
